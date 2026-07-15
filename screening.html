@@ -1,92 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Screening - SafeSpace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
 
-
-
-    
-    
-        
-            <a href="index.html">
-                🌱
-                SafeSpace
+    <!-- TOP BANNER / NAVIGATION BAR -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 cursor-pointer">
+                <span class="text-2xl">🌱</span>
+                <span class="text-xl font-bold text-indigo-600">SafeSpace</span>
             </a>
-            
-                <a href="index.html">AI Ear</a>
-                <a href="screening.html">Mental Screening</a>
-            
-            
-                <a href="community.html">
+            <div class="hidden md:flex space-x-8 text-sm font-medium items-center">
+                <a href="index.html" class="text-slate-600 hover:text-indigo-600 transition">AI Ear</a>
+                <a href="screening.html" class="text-indigo-600 font-semibold border-b-2 border-indigo-600 pb-1">Mental Screening</a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="community.html" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition flex items-center gap-1">
                     💬 เข้าสู่บอร์ดระบาย
                 </a>
-                <a href="#emergency">
+                <a href="#emergency" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition">
                     🚨 สายด่วนฉุกเฉิน
                 </a>
-            
-        
-    
+            </div>
+        </div>
+    </nav>
 
-    
-    
-        
-            
-                Screening & Knowledge
-                <h2>Mental Health Screen & Direct Line</h2>
-                <p>ระบบคัดกรองเบื้องต้น คลังความรู้เพื่อผ่อนคลาย และระบบติดต่อช่วยเหลือฉุกเฉิน</p>
-            
+    <!-- CONTENT -->
+    <section class="min-h-[calc(100vh-140px)] py-12">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="mb-12">
+                <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">Screening & Knowledge</span>
+                <h2 class="text-3xl font-bold mt-4 mb-2 text-slate-900">Mental Health Screen & Direct Line</h2>
+                <p class="text-slate-600">ระบบคัดกรองเบื้องต้น คลังความรู้เพื่อผ่อนคลาย และระบบติดต่อช่วยเหลือฉุกเฉิน</p>
+            </div>
 
-            
-                
-                    
-                        📊
-                        <h3>แบบประเมินความเครียด</h3>
-                        <p>แบบทดสอบเช็กระดับความเครียดเบื้องต้นของคุณ ทราบผลทันทีเมื่อทดสอบเสร็จ</p>
-                    
-                    เริ่มทำแบบประเมิน
-                
+            <!-- Cards Section -->
+            <div class="grid md:grid-cols-2 gap-6 mb-12">
+                <!-- Assessment Card -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 hover:shadow-xl transition">
+                    <div class="text-3xl mb-3">📊</div>
+                    <h3 class="text-xl font-bold mb-2 text-slate-900">แบบประเมินความเครียด</h3>
+                    <p class="text-slate-600 text-sm mb-4">แบบทดสอบเช็กระดับความเครียดเบื้องต้นของคุณ ทราบผลทันทีเมื่อทดสอบเสร็จ</p>
+                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">เริ่มทำแบบประเมิน</button>
+                </div>
 
-                
-                    
-                        🎨
-                        <h3>คลังความรู้ & Infographics</h3>
-                        <p>รวบรวมเทคนิคการจัดการอารมณ์ วิธีผ่อนคลายความเครียดด้วยตัวเองแบบเข้าใจง่าย</p>
-                    
-                    เปิดดูคลังความรู้
-                
-            
+                <!-- Knowledge Card -->
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 hover:shadow-xl transition">
+                    <div class="text-3xl mb-3">🎨</div>
+                    <h3 class="text-xl font-bold mb-2 text-slate-900">คลังความรู้ & Infographics</h3>
+                    <p class="text-slate-600 text-sm mb-4">รวบรวมเทคนิคการจัดการอารมณ์ วิธีผ่อนคลายความเครียดด้วยตัวเองแบบเข้าใจง่าย</p>
+                    <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">เปิดดูคลังความรู้</button>
+                </div>
+            </div>
 
-            
-            
-                <h3>ต้องการคุยกับสายด่วนหรือจิตแพทย์ทันที?</h3>
-                <p>หากคุณกำลังเผชิญกับวิกฤตทางอารมณ์หรือต้องการคนรับฟังอย่างเร่งด่วน</p>
+            <!-- Emergency Section -->
+            <div id="emergency" class="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-2xl border-2 border-indigo-200 p-8">
+                <h3 class="text-2xl font-bold mb-2 text-slate-900">ต้องการคุยกับสายด่วนหรือจิตแพทย์ทันที?</h3>
+                <p class="text-slate-600 mb-6">หากคุณกำลังเผชิญกับวิกฤตทางอารมณ์หรือต้องการคนรับฟังอย่างเร่งด่วน</p>
                 
-                    <a href="tel:1323">📞 สายด่วนสุขภาพจิต 1323</a>
-                    💬 ลงทะเบียนคุยกับจิตแพทย์อาสา
-                
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <a href="tel:1323" class="bg-rose-500 hover:bg-rose-600 text-white px-6 py-3 rounded-lg font-semibold transition flex items-center justify-center gap-2">
+                        📞 สายด่วนสุขภาพจิต 1323
+                    </a>
+                    <button class="bg-white hover:bg-slate-50 text-indigo-600 px-6 py-3 rounded-lg font-semibold border-2 border-indigo-600 transition">
+                        💬 ลงทะเบียนคุยกับจิตแพทย์อาสา
+                    </button>
+                </div>
 
-                
-                
-                    <h4>📍 ฝากข้อความถึงทีมจิตแพทย์อาสา</h4>
+                <!-- Volunteer Message Form -->
+                <div class="bg-white rounded-xl p-6 border border-slate-200">
+                    <h4 class="font-bold text-slate-900 mb-4">📍 ฝากข้อความถึงทีมจิตแพทย์อาสา</h4>
                     
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">เบอร์โทรศัพท์ติดต่อกลับ (หรือไอดีไลน์)</label>
+                            <input type="text" placeholder="กรุณากรอกเบอร์ติดต่อ" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
                         
-                            <label class="block text-[10px] font-bold text-slate-500 uppercase">เบอร์โทรศัพท์ติดต่อกลับ (หรือไอดีไลน์)</label>
-                            
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-2">อารมณ์ความรู้สึกปัจจุบัน/เรื่องที่อยากปรึกษาเบื้องต้น</label>
+                            <textarea placeholder="ระบายความรู้สึก..." class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 h-24"></textarea>
+                        </div>
                         
-                        
-                            <label class="block text-[10px] font-bold text-slate-500 uppercase">อารมณ์ความรู้สึกปัจจุบัน/เรื่องที่อยากปรึกษาเบื้องต้น</label>
-                            
-                        
-                        
-                            ยกเลิก
-                            ส่งคำขอรับคำปรึกษา
-                        
-                    
-                
-            
-        
-    
+                        <div class="flex gap-3 justify-end">
+                            <button class="px-4 py-2 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 transition">ยกเลิก</button>
+                            <button class="px-4 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition font-semibold">ส่งคำขอรับคำปรึกษา</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
         <p>© 2026 MindSpace. พื้นที่ปลอดภัยนี้พร้อมเคียงข้างคุณในทุกช่วงเวลา</p>
-    
+    </footer>
 
-    
-    
-
+</body>
+</html>
