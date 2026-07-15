@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - Mental Screening & Hotline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- TOP BANNER / NAVIGATION BAR -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 cursor-pointer">
+                <span class="text-2xl">🌱</span>
+                <span class="text-xl font-bold text-indigo-600">SafeSpace</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium items-center">
+                <a href="index.html" class="text-slate-600 hover:text-indigo-600 transition">AI Ear</a>
+                <a href="screening.html" class="text-indigo-600 font-semibold border-b-2 border-indigo-600 pb-1">Mental Screening</a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="community.html" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition flex items-center gap-1">
+                    💬 เข้าสู่บอร์ดระบาย
+                </a>
+                <a href="#emergency" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition">
+                    🚨 สายด่วนฉุกเฉิน
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <section class="min-h-[calc(100vh-140px)] py-12 flex flex-col justify-center">
+        <div class="max-w-4xl mx-auto px-4 w-full">
+            <div class="text-center mb-10">
+                <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">Screening & Knowledge</span>
+                <h2 class="text-3xl font-bold mt-3 mb-2 text-slate-900">Mental Health Screen & Direct Line</h2>
+                <p class="text-slate-500">ระบบคัดกรองเบื้องต้น คลังความรู้เพื่อผ่อนคลาย และระบบติดต่อช่วยเหลือฉุกเฉิน</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between" id="quiz-box">
+                    <div>
+                        <div class="text-2xl mb-2">📊</div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">แบบประเมินความเครียด</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">แบบทดสอบเช็กระดับความเครียดเบื้องต้นของคุณ ทราบผลทันทีเมื่อทดสอบเสร็จ</p>
+                    </div>
+                    <button id="start-quiz-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm py-2.5 rounded-xl font-medium transition">เริ่มทำแบบประเมิน</button>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="text-2xl mb-2">🎨</div>
+                        <h3 class="font-bold text-lg text-slate-900 mb-2">คลังความรู้ & Infographics</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed mb-6">รวบรวมเทคนิคการจัดการอารมณ์ วิธีผ่อนคลายความเครียดด้วยตัวเองแบบเข้าใจง่าย</p>
+                    </div>
+                    <button onclick="alert('กำลังเปิดคลังความรู้...')" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-sm py-2.5 rounded-xl font-medium transition">เปิดดูคลังความรู้</button>
+                </div>
+            </div>
+
+            <!-- EMERGENCY CONTAINER -->
+            <div id="emergency" class="bg-rose-50 border border-rose-100 rounded-2xl p-6 text-center max-w-2xl mx-auto scroll-mt-24">
+                <h3 class="text-rose-900 font-bold text-lg mb-2">ต้องการคุยกับสายด่วนหรือจิตแพทย์ทันที?</h3>
+                <p class="text-rose-700 text-xs mb-6">หากคุณกำลังเผชิญกับวิกฤตทางอารมณ์หรือต้องการคนรับฟังอย่างเร่งด่วน</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mb-4">
+                    <a href="tel:1323" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-6 py-3 rounded-xl shadow-md text-sm transition flex items-center justify-center gap-2">📞 สายด่วนสุขภาพจิต 1323</a>
+                    <button id="open-volunteer-btn" class="bg-white hover:bg-rose-100 text-rose-700 font-bold px-6 py-3 rounded-xl border border-rose-200 text-sm transition">💬 ลงทะเบียนคุยกับจิตแพทย์อาสา</button>
+                </div>
+
+                <!-- Volunteer Doctor Request Form -->
+                <div id="volunteer-form-container" class="hidden text-left bg-white border border-rose-200 p-5 rounded-xl mt-6">
+                    <h4 class="font-semibold text-rose-900 text-sm mb-3">📍 ฝากข้อความถึงทีมจิตแพทย์อาสา</h4>
+                    <form id="volunteer-request-form" class="space-y-3">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">เบอร์โทรศัพท์ติดต่อกลับ (หรือไอดีไลน์)</label>
+                            <input type="text" id="contact-info" required placeholder="เช่น 089-xxxxxxx หรือ Line ID" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-rose-400">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 uppercase">อารมณ์ความรู้สึกปัจจุบัน/เรื่องที่อยากปรึกษาเบื้องต้น</label>
+                            <textarea id="issue-detail" rows="3" required placeholder="เล่าสั้นๆ เพื่อให้คุณหมอเข้าใจเบื้องต้น..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-rose-400"></textarea>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-1">
+                            <button type="button" id="close-volunteer-btn" class="px-3 py-1.5 text-[11px] text-slate-500 hover:bg-slate-100 rounded-lg transition">ยกเลิก</button>
+                            <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-1.5 rounded-lg text-[11px] font-semibold transition">ส่งคำขอรับคำปรึกษา</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
+        <p>© 2026 MindSpace. พื้นที่ปลอดภัยนี้พร้อมเคียงข้างคุณในทุกช่วงเวลา</p>
+    </footer>
+
+    <!-- Firebase Script with Config Update -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            serverTimestamp 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBVssnsTswnE3-mB1zwKCAif7hYoQwVU3Q",
+            authDomain: "nampet.firebaseapp.com",
+            projectId: "nampet",
+            storageBucket: "nampet.firebasestorage.app",
+            messagingSenderId: "1055298882447",
+            appId: "1:1055298882447:web:859e0c7b2a2207e85fd9fa",
+            measurementId: "G-E6B9EB8E6N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const quizBox = document.getElementById('quiz-box');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+
+        startQuizBtn.addEventListener('click', startQuiz);
+
+        function startQuiz() {
+            quizBox.innerHTML = `
+                <div>
+                    <div class="text-xs text-indigo-600 font-bold mb-1">คำถามข้อที่ 1 จาก 2</div>
+                    <h3 class="font-bold text-base text-slate-900 mb-4">ในช่วง 2 สัปดาห์ที่ผ่านมา คุณรู้สึกหดหู่ เศร้า หรือท้อแท้สิ้นหวังบ่อยแค่ไหน?</h3>
+                    <div class="space-y-2 mb-4">
+                        <button id="q1-opt1" class="w-full text-left text-xs bg-slate-50 hover:bg-indigo-50 p-3 rounded-xl border border-slate-200 transition">ไม่เลย</button>
+                        <button id="q1-opt2" class="w-full text-left text-xs bg-slate-50 hover:bg-indigo-50 p-3 rounded-xl border border-slate-200 transition">เป็นบ่อยมาก</button>
+                    </div>
+                </div>`;
+
+            document.getElementById('q1-opt1').addEventListener('click', () => nextStep(1));
+            document.getElementById('q1-opt2').addEventListener('click', () => nextStep(3));
+        }
+
+        function nextStep(score) {
+            quizBox.innerHTML = `
+                <div>
+                    <div class="text-xs text-indigo-600 font-bold mb-1">คำถามข้อที่ 2 จาก 2</div>
+                    <h3 class="font-bold text-base text-slate-900 mb-4">รู้สึกเบื่อ ไม่อยากทำอะไรเลยหรือเปล่า?</h3>
+                    <div class="space-y-2 mb-4">
+                        <button id="q2-opt1" class="w-full text-left text-xs bg-slate-50 hover:bg-indigo-50 p-3 rounded-xl border border-slate-200 transition">ไม่เลย</button>
+                        <button id="q2-opt2" class="w-full text-left text-xs bg-slate-50 hover:bg-indigo-50 p-3 rounded-xl border border-slate-200 transition">เป็นบ่อยมาก</button>
+                    </div>
+                </div>`;
+
+            document.getElementById('q2-opt1').addEventListener('click', () => showResult(score + 1));
+            document.getElementById('q2-opt2').addEventListener('click', () => showResult(score + 3));
+        }
+
+        async function showResult(totalScore) {
+            let status = totalScore >= 4 ? "High Stress" : "Normal";
+            let msg = totalScore >= 4 ? "ระดับความเครียดสูง: แนะนำให้ลองพักผ่อนหรือปรึกษาผู้เชี่ยวชาญนะคะ" : "ระดับความเครียดปกติ: สุขภาพจิตใจแข็งแรงดีค่ะ!";
+            
+            quizBox.innerHTML = `<div class="text-center py-6 text-sm text-slate-400">กำลังบันทึกผลการคัดกรอง...</div>`;
+
+            try {
+                await addDoc(collection(db, "screening_logs"), {
+                    score: totalScore,
+                    assessment: status,
+                    timestamp: serverTimestamp()
+                });
+            } catch (err) {
+                console.error("บันทึกสถิติลง Firebase ล้มเหลว: ", err);
+            }
+
+            quizBox.innerHTML = `
+                <div class="text-center py-4">
+                    <h3 class="font-bold text-lg mb-2">ประเมินเสร็จสิ้น!</h3>
+                    <p class="text-sm text-slate-600 mb-6">${msg}</p>
+                    <button id="reload-quiz-btn" class="bg-slate-900 text-white text-xs px-4 py-2 rounded-xl transition hover:bg-slate-800">ทำใหม่</button>
+                </div>`;
+
+            document.getElementById('reload-quiz-btn').addEventListener('click', () => window.location.reload());
+        }
+
+        const openVolunteerBtn = document.getElementById('open-volunteer-btn');
+        const closeVolunteerBtn = document.getElementById('close-volunteer-btn');
+        const volunteerFormContainer = document.getElementById('volunteer-form-container');
+        const volunteerRequestForm = document.getElementById('volunteer-request-form');
+
+        openVolunteerBtn.addEventListener('click', () => {
+            volunteerFormContainer.classList.toggle('hidden');
+            volunteerFormContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        closeVolunteerBtn.addEventListener('click', () => {
+            volunteerFormContainer.classList.add('hidden');
+            volunteerRequestForm.reset();
+        });
+
+        volunteerRequestForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const contactInfo = document.getElementById('contact-info').value.trim();
+            const issueDetail = document.getElementById('issue-detail').value.trim();
+
+            try {
+                await addDoc(collection(db, "doctor_requests"), {
+                    contact: contactInfo,
+                    issue: issueDetail,
+                    status: "pending",
+                    createdAt: serverTimestamp()
+                });
+
+                volunteerFormContainer.innerHTML = `
+                    <div class="text-center py-4">
+                        <p class="text-emerald-600 font-bold text-xs mb-2">✓ ส่งคำขอติดต่อสำเร็จแล้ว</p>
+                        <p class="text-slate-500 text-[11px] mb-4">ทีมแพทย์อาสาจะรีบติดต่อกลับไปยังช่องทางที่คุณระบุอย่างเป็นส่วนตัวโดยเร็วที่สุดค่ะ</p>
+                        <button type="button" id="reset-doc-req" class="text-[10px] text-indigo-600 underline">ปิดหน้าต่างนี้</button>
+                    </div>`;
+                
+                document.getElementById('reset-doc-req').addEventListener('click', () => {
+                    volunteerFormContainer.classList.add('hidden');
+                    window.location.reload();
+                });
+                
+            } catch (error) {
+                console.error("เกิดข้อผิดพลาดในการบันทึกข้อมูลคำขอแพทย์:", error);
+                alert("ขออภัยค่ะ ระบบขัดข้องชั่วคราวกรุณาลองใหม่อีกครั้ง");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeSpace - AI Ear เพื่อนคู่คิด 24 ชม.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Prompt', sans-serif; }</style>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- TOP BANNER / NAVIGATION BAR -->
+    <nav class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 cursor-pointer">
+                <span class="text-2xl">🌱</span>
+                <span class="text-xl font-bold text-indigo-600">SafeSpace</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium items-center">
+                <a href="index.html" class="text-indigo-600 font-semibold border-b-2 border-indigo-600 pb-1">AI Ear</a>
+                <a href="screening.html" class="text-slate-600 hover:text-indigo-600 transition">Mental Screening</a>
+            </div>
+            <div class="flex items-center space-x-3">
+                <a href="community.html" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition flex items-center gap-1">
+                    💬 เข้าสู่บอร์ดระบาย
+                </a>
+                <a href="screening.html#emergency" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition">
+                    🚨 สายด่วนฉุกเฉิน
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <section class="min-h-[calc(100vh-140px)] flex flex-col justify-center bg-gradient-to-b from-indigo-50/50 to-white py-12">
+        <div class="max-w-4xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center w-full">
+            <div>
+                <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full font-semibold uppercase tracking-wider">24/7 AI Talking</span>
+                <h1 class="text-4xl font-bold mt-4 mb-4 tracking-tight text-slate-900">AI Ear <br><span class="text-indigo-600">เพื่อนคู่คิด 24 ชม.</span></h1>
+                <p class="text-slate-600 leading-relaxed mb-6">
+                    ระบบ AI รับฟังปัญหาและช่วยสะท้อนอารมณ์ คอยอยู่เป็นเพื่อนในยามค่ำคืน ตอบกลับทันทีด้วยความอ่อนโยน ปลอดภัย และเก็บความลับของคุณไว้สูงสุด
+                </p>
+                <div class="flex items-center space-x-4 text-xs text-slate-500">
+                    <span>🔒 ปลอดภัยสูงสุด</span>
+                    <span>•</span>
+                    <span>⚡ ตอบกลับทันที</span>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden flex flex-col h-[480px]">
+                <div class="bg-indigo-600 p-4 text-white flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                        <p class="font-medium text-sm">AI Ear (พร้อมรับฟังคุณเสมอ)</p>
+                    </div>
+                </div>
+                <div id="chat-messages" class="p-4 flex-1 overflow-y-auto space-y-4 text-sm flex flex-col">
+                    <div class="bg-slate-100 p-3 rounded-2xl rounded-tl-none max-w-[80%] self-start">
+                        สวัสดีค่ะ คืนนี้มีเรื่องอะไรไม่สบายใจไหมคะ? ระบายกับเราได้เต็มที่เลยนะ พื้นที่นี้ปลอดภัย 100% ค่ะ 🤍
+                    </div>
+                </div>
+                <div class="p-3 border-t border-slate-100 flex gap-2 bg-slate-50">
+                    <input type="text" id="chat-input" placeholder="พิมพ์ข้อความที่ต้องการระบาย..." class="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                    <button id="send-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm hover:bg-indigo-700 transition">ส่ง</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs">
+        <p>© 2026 MindSpace. พื้นที่ปลอดภัยนี้พร้อมเคียงข้างคุณในทุกช่วงเวลา</p>
+    </footer>
+
+    <!-- 1. เริ่มต้นการใช้งาน Firebase (ผ่าน ES Modules CDN) ด้วย Config ใหม่ -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBVssnsTswnE3-mB1zwKCAif7hYoQwVU3Q",
+            authDomain: "nampet.firebaseapp.com",
+            projectId: "nampet",
+            storageBucket: "nampet.firebasestorage.app",
+            messagingSenderId: "1055298882447",
+            appId: "1:1055298882447:web:859e0c7b2a2207e85fd9fa",
+            measurementId: "G-E6B9EB8E6N"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+
+    <!-- 2. สคริปต์ควบคุมระบบห้องแชทเดิม -->
+    <script>
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const aiResponses = [
+            "เราอยู่ตรงนี้เสมอนะคะ สิ่งที่คุณเจอมามันคงหนักหนามากเลย ลองระบายต่อได้เลยนะ", 
+            "เข้าใจเลยค่ะ ความรู้สึกแบบนี้มันไม่ง่ายเลยจริงๆ ขอบคุณที่ไว้ใจเล่าให้เราฟังนะคะ", 
+            "ฟังดูเหนื่อยมากเลยใช่ไหมคะ? อย่าลืมใจดีกับตัวเองให้มากๆ นะ คุณเก่งมากแล้วค่ะ"
+        ];
+
+        function sendMessage() {
+            const messageText = chatInput.value.trim();
+            if (messageText === '') return;
+            const userBubble = document.createElement('div');
+            userBubble.className = 'bg-indigo-500 text-white p-3 rounded-2xl rounded-tr-none max-w-[80%] self-end text-right';
+            userBubble.textContent = messageText;
+            chatMessages.appendChild(userBubble);
+            chatInput.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const typingBubble = document.createElement('div');
+            typingBubble.className = 'bg-slate-100 p-3 rounded-2xl rounded-tl-none max-w-[80%] self-start text-slate-400 italic';
+            typingBubble.textContent = 'AI Ear กำลังพิมพ์...';
+            setTimeout(() => { chatMessages.appendChild(typingBubble); chatMessages.scrollTop = chatMessages.scrollHeight; }, 400);
+
+            setTimeout(() => {
+                typingBubble.remove();
+                const randomReply = aiResponses[Math.floor(Math.random() * aiResponses.length)];
+                const aiBubble = document.createElement('div');
+                aiBubble.className = 'bg-slate-100 p-3 rounded-2xl rounded-tl-none max-w-[80%] self-start';
+                aiBubble.textContent = randomReply;
+                chatMessages.appendChild(aiBubble);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1200);
+        }
+        
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+    </script>
+</body>
+</html>

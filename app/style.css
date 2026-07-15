@@ -1,0 +1,108 @@
+/* ==========================================================================
+   UPDATED PALETTE FROM image_8bc204.jpg
+   ========================================================================== */
+
+:root {
+    /* Exact hex codes from image_8bc204.jpg */
+    --old-copper: #775537;
+    --butter-yellow: #FBE29D;
+    --nebula-teal: #C0DDDA;
+    --seashell-white: #F1F1F1;
+    
+    /* Hover and depth variations */
+    --old-copper-hover: #5d422b;
+    --butter-yellow-hover: #f3d482;
+    --nebula-teal-darker: #a1c9c5;
+}
+
+/* --- Global Theme Overrides --- */
+body {
+    background-color: var(--seashell-white) !important;
+    color: var(--old-copper) !important;
+}
+
+/* Navigation Bar Branding */
+nav {
+    background-color: rgba(241, 241, 241, 0.85) !important; /* Seashell translucent */
+    border-bottom: 1px solid var(--nebula-teal) !important;
+}
+nav span.text-indigo-600, nav a {
+    color: var(--old-copper) !important;
+}
+
+/* Chatbox & Cards Styling */
+.bg-white {
+    background-color: #ffffff !important;
+    border-color: var(--nebula-teal) !important;
+}
+
+/* AI Ear Chat Header & User Messages (Nebula Teal) */
+.bg-indigo-600, .bg-indigo-500 {
+    background-color: var(--nebula-teal) !important;
+    color: var(--old-copper) !important;
+}
+#send-btn {
+    background-color: var(--old-copper) !important;
+    color: #ffffff !important;
+}
+#send-btn:hover {
+    background-color: var(--old-copper-hover) !important;
+}
+
+/* Active Navigation Borders */
+.border-indigo-600 {
+    border-color: var(--old-copper) !important;
+}
+
+/* Community Action Button (Butter Yellow) */
+.bg-emerald-600, .bg-emerald-700 {
+    background-color: var(--butter-yellow) !important;
+    color: var(--old-copper) !important;
+    border: 1px solid var(--old-copper) !important;
+}
+.bg-emerald-600:hover, .bg-emerald-700:hover {
+    background-color: var(--butter-yellow-hover) !important;
+}
+
+/* Emergency Button (Old Copper / Contrast Accent) */
+.bg-rose-500, .bg-rose-600 {
+    background-color: var(--old-copper) !important;
+    color: #ffffff !important;
+}
+.bg-rose-500:hover, .bg-rose-600:hover {
+    background-color: var(--old-copper-hover) !important;
+}
+
+/* Community Forum Posts & Buttons */
+.post-item {
+    background-color: #ffffff !important;
+    border: 1px solid var(--nebula-teal) !important;
+}
+.cat-btn.bg-slate-900 {
+    background-color: var(--old-copper) !important;
+    color: #ffffff !important;
+}
+
+/* Quiz Box Layout Buttons */
+#quiz-box button {
+    border-color: var(--nebula-teal) !important;
+}
+#quiz-box button.bg-indigo-600 {
+    background-color: var(--old-copper) !important;
+    color: #ffffff !important;
+}
+
+/* Emergency Container Background at Bottom */
+.bg-rose-50 {
+    background-color: var(--nebula-teal) !important;
+    border-color: var(--old-copper) !important;
+}
+.text-rose-900, .text-rose-700 {
+    color: var(--old-copper) !important;
+}
+
+/* Grounding Dark Footer (Old Copper) */
+footer.bg-slate-900 {
+    background-color: var(--old-copper) !important;
+    color: var(--seashell-white) !important;
+}
